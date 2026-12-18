@@ -1,0 +1,9 @@
+app: spotme-match-svc
+project: spotme
+stack: java
+sonar: false
+
+artifacts:
+  - 'target/*.jar'
+  - 'imageRef.properties'
+  - 'pipeline.properties'
