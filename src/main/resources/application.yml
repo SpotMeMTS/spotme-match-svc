@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: spotme-match-svc
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/match_db}
+    username: ${DB_USERNAME:spotme}
+    password: ${DB_PASSWORD:spotme}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+auth:
+  jwks-uri: ${AUTH_JWKS_URI:http://localhost:8081/.well-known/jwks.json}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus

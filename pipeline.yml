@@ -1,9 +1,31 @@
 app: spotme-match-svc
 project: spotme
-stack: java
-sonar: false
+stack: mvn
+sonar: true
+
+maven:
+  credsId: artifactory-global-secrets
+
+docker:
+  credsId: spotme-jcr-creds
 
 artifacts:
   - 'target/*.jar'
   - 'imageRef.properties'
   - 'pipeline.properties'
+
+spinnaker_app: spotme-match-svc
+
+environments:
+  - name: feature/
+    deploy: true
+    spinnaker:
+      pipeline: deploy-dev
+  - name: develop
+    deploy: true
+    spinnaker:
+      pipeline: deploy-dev
+  - name: master
+    deploy: true
+    spinnaker:
+      pipeline: deploy-prod
