@@ -9,8 +9,6 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
-  flyway:
-    enabled: true
 
 auth:
   jwks-uri: ${AUTH_JWKS_URI:http://localhost:8081/.well-known/jwks.json}
